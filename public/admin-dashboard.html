@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vinyl Shelf Management | voicenotes</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+  <main class="admin-dashboard">
+    <header class="admin-header">
+      <div>
+        <a href="/" class="admin-back">← Back to voicenotes</a>
+        <h1>Vinyl Shelf Management</h1>
+        <p>Review and manage submitted notes.</p>
+      </div>
+
+      <button id="admin-logout">Log out</button>
+    </header>
+
+    <section id="admin-notes">
+  <p>Loading notes...</p>
+</section>
+
+<section id="edit-section" class="admin-edit-section" hidden>
+  <h2>Edit submission</h2>
+
+  <form id="edit-note-form">
+
+    <label for="edit-display-name">Display name</label>
+    <input type="text" id="edit-display-name" maxlength="30">
+
+    <label for="edit-message">Message</label>
+    <textarea id="edit-message" maxlength="500" required></textarea>
+
+    <label for="edit-song-title">Song title</label>
+    <input type="text" id="edit-song-title" maxlength="150" required>
+
+    <label for="edit-song-artist">Artist</label>
+    <input type="text" id="edit-song-artist" maxlength="100" required>
+
+    <label for="edit-spotify-url">Spotify URL</label>
+    <input type="url" id="edit-spotify-url" required>
+
+    <div class="admin-edit-actions">
+      <button type="submit">Save changes</button>
+      <button type="button" id="cancel-edit">Cancel</button>
+    </div>
+
+    <p id="edit-status" role="status"></p>
+
+  </form>
+</section>
+
+  </main>
+
+  <script src="admin-dashboard.js"></script>
+
+</body>
+</html>

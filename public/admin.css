@@ -1,0 +1,89 @@
+/* ADMIN LOGIN */
+
+.admin-login {
+  max-width: 420px;
+  margin: 100px auto;
+  padding: 40px;
+  background: #f8f3e8;
+  color: #4b2335;
+  border: 1px solid #d8c8b2;
+  border-radius: 8px;
+}
+
+.admin-login h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.admin-login p {
+  margin-bottom: 25px;
+}
+
+.admin-back {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #7b334b;
+  text-decoration: none;
+}
+
+.admin-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-login label {
+  font-weight: 600;
+}
+
+.admin-login input {
+  padding: 12px;
+  border: 1px solid #c9b8a5;
+  border-radius: 5px;
+  background: #fffdf8;
+  font: inherit;
+}
+
+.admin-login button {
+  margin-top: 15px;
+  padding: 12px;
+  background: #7b334b;
+  color: #f8f3e8;
+  border: none;
+  border-radius: 5px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-login button:hover {
+  opacity: 0.85;
+}
+
+#login-status {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+/* ADMIN NOTE ACTION BUTTONS */
+
+.admin-note-card button {
+  padding: 9px 18px;
+  margin-right: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  background: #7b334b;
+  color: #f8f3e8;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-note-card button:hover {
+  opacity: 0.85;
+}
+
+.admin-note-card button:last-child {
+  background: #d8c8b2;
+  color: #4b2335;
+}

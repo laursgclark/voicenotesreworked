@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your voicenotes profile and music collection.">
+  <title>Your Profile | voicenotes</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth.css">
+
+  <script type="module" src="profile.js"></script>
+  <script type="module" src="auth.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">voicenotes</a>
+
+    <nav class="navigation">
+  <a href="index.html#submit">Your Vinyl</a>
+  <a href="index.html#archive">The Vinyl Shelf</a>
+  <a href="profile.html" id="profile-link" hidden>My Profile</a>
+  <a href="login.html" id="login-link">Log In</a>
+  <a href="register.html" id="register-link">Register</a>
+  <button id="logout-button" type="button" hidden>Log Out</button>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+
+    <section class="auth-card">
+
+      <h1>Your Profile</h1>
+
+  <div class="profile-details">
+
+  <h2 id="profile-username">Loading profile...</h2>
+
+  <p id="profile-bio"></p>
+
+  <p id="profile-visibility"></p>
+
+</div>
+
+<form id="edit-profile-form" hidden>
+
+  <label for="edit-username">Username</label>
+  <input
+    type="text"
+    id="edit-username"
+    maxlength="30"
+    required
+  >
+
+  <label for="edit-bio">Bio</label>
+  <textarea
+    id="edit-bio"
+    maxlength="160"
+    placeholder="Write something about yourself..."
+  ></textarea>
+
+  <label for="edit-visibility">Profile visibility</label>
+  <select id="edit-visibility">
+    <option value="public">Public</option>
+    <option value="private">Private</option>
+  </select>
+
+  <button type="submit">Save Changes</button>
+
+</form>
+
+      <button id="edit-profile-button" type="button">
+        Edit Profile
+      </button>
+
+      <p id="profile-status"></p>
+
+      <button id="recover-profile-button" type="button" hidden>
+        Create Missing Profile
+        </button>
+
+    <button id="logout-button" type="button">
+  Log Out
+    </button>
+
+   </section>
+
+<section class="auth-card">
+  <h2>Your Vinyl Shelf</h2>
+  <div id="my-profile-submissions"></div>
+  <div id="edit-submission-section" hidden>
+  <h2>Edit your submission</h2>
+
+  <form id="edit-submission-form">
+    <label for="edit-song-title">Song title</label>
+    <input
+      type="text"
+      id="edit-song-title"
+      maxlength="150"
+      required
+    >
+
+    <label for="edit-artist">Artist</label>
+    <input
+      type="text"
+      id="edit-artist"
+      maxlength="100"
+      required
+    >
+
+    <label for="edit-spotify-url">Spotify track URL</label>
+    <input
+      type="url"
+      id="edit-spotify-url"
+      required
+    >
+
+    <label for="edit-message">Your message</label>
+    <textarea
+      id="edit-message"
+      maxlength="500"
+      required
+    ></textarea>
+
+    <button type="submit">Save Changes</button>
+    <button type="button" id="cancel-edit">Cancel</button>
+  </form>
+</div>
+</section>
+
+<section class="auth-card">
+  <h2>Your Favourites</h2>
+  <div id="my-profile-favourites"></div>
+  <p id="profile-favourites-status" role="status"></p>
+</section>
+
+</main>
+
+  <script type="module" src="auth.js"></script>
+
+</body>
+</html>

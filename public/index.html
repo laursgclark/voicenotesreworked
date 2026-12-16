@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A shared guestbook for songs, memories, and messages.">
+  <title>voicenotes</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="script.js"></script>
+  <script type="module" src="auth.js"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <a href="#" class="logo">voicenotes</a>
+
+    <nav class="navigation">
+    <a href="#submit">Your Vinyl</a>
+    <a href="#archive">The Vinyl Shelf</a>
+    <a href="profile.html" id="profile-link" hidden>My Profile</a>
+    <a href="login.html" id="login-link">Log In</a>
+    <a href="register.html" id="register-link">Register</a>
+    <button id="logout-button" type="button" hidden>Log Out</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- INTRODUCTION -->
+
+    <section class="hero">
+      <p class="eyebrow">A collection of songs and stories</p>
+
+      <h1>Share your sound.</h1>
+
+      <p class="hero-description">
+        Share a song that means something to you.
+        Leave a note, a memory, or a message for someone to find.
+      </p>
+      
+
+      <a href="#submit" class="primary-button">Leave your song</a>
+    </section>
+
+    <!-- SUBMISSION SECTION -->
+
+    <section id="submit" class="submission-section">
+
+      <div class="section-heading">
+        <p class="eyebrow">A little something to remember</p>
+        <h2>Leave a song. Leave a letter.</h2>
+        <p>
+          Every record has two sides. Choose a song on the A Side
+          and leave a message on the B Side.
+        </p>
+      </div>
+
+      <form id="note-form">
+
+        <div class="record-experience">
+
+          <div class="record-stage">
+
+            <button
+              type="button"
+              id="record-toggle"
+              class="vinyl-record"
+              aria-label="Turn the record to the B Side"
+            >
+              <span class="record-label">
+                <span id="record-side-label">A SIDE</span>
+                <span class="record-label-title">THE SONG</span>
+                <span class="record-label-icon">♫</span>
+              </span>
+            </button>
+
+            <p class="record-instruction">
+              Flip the record to continue
+            </p>
+
+          </div>
+
+          <!-- A SIDE -->
+
+          <div id="a-side" class="record-form-side active">
+
+            <p class="side-indicator">SIDE A · THE SONG</p>
+
+            <h3>First, choose your soundtrack.</h3>
+
+            <div class="form-group">
+              <label for="displayName">your name (optional)</label>
+              <input
+                type="text"
+                id="displayName"
+                name="displayName"
+                maxlength="30"
+                placeholder="anonymous"
+              >
+            </div>
+
+            <div class="form-group" id="author-preference-group" hidden>
+              <label for="authorPreference">how should your note appear?</label>
+
+              <select id="authorPreference" name="authorPreference">
+              <option value="username">show my username</option>
+              <option value="custom">use a custom name</option>
+              <option value="anonymous">post anonymously</option>
+              </select>
+
+              <div class="form-group" id="custom-name-group" hidden>
+              <label for="customDisplayName">your custom name</label>
+              <input
+              type="text"
+              id="customDisplayName"
+              name="customDisplayName"
+              maxlength="30"
+              placeholder="enter a name"
+              >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="songTitle">song title</label>
+              <input
+                type="text"
+                id="songTitle"
+                name="songTitle"
+                placeholder="song title"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="artist">artist</label>
+              <input
+                type="text"
+                id="artist"
+                name="artist"
+                placeholder="artist name"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="spotifyUrl">spotify song link</label>
+              <input
+                type="url"
+                id="spotifyUrl"
+                name="spotifyUrl"
+                placeholder="https://open.spotify.com/track/..."
+                required
+              >
+            </div>
+
+            <button
+              type="button"
+              id="flip-to-b"
+              class="primary-button"
+            >
+              Turn to B Side →
+            </button>
+
+          </div>
+
+          <!-- B SIDE -->
+
+          <div id="b-side" class="record-form-side">
+
+            <p class="side-indicator">SIDE B · THE LETTER</p>
+
+            <h3>Now, leave a little note.</h3>
+
+            <p class="side-description">
+              A memory, a feeling, a dedication, or anything
+              this song makes you think of.
+            </p>
+
+            <div class="form-group letter-group">
+              <label for="message">Dear whoever finds this,</label>
+
+              <textarea
+                id="message"
+                name="message"
+                maxlength="500"
+                placeholder="write your letter here..."
+                required
+              ></textarea>
+
+              <span id="character-count">0 / 500</span>
+            </div>
+
+            <div class="side-actions">
+
+              <button
+                type="button"
+                id="flip-to-a"
+                class="secondary-button"
+              >
+                ← Back to A Side
+              </button>
+
+              <button
+                type="submit"
+                class="primary-button"
+              >
+                Leave this behind
+              </button>
+
+            </div>
+
+            <p id="form-status" role="status"></p>
+
+          </div>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <!-- ARCHIVE SECTION -->
+
+    <section id="archive" class="archive-section">
+
+      <div class="section-heading">
+        <p class="eyebrow">The vinyl shelf</p>
+        <p>Explore the songs and messages others have added to the collection.</p>
+      </div>
+
+     <div class="archive-controls">
+
+         <div class="archive-search">
+     <input
+      type="search"
+      id="archive-search"
+      placeholder="search songs, artists, or letters..."
+      aria-label="Search the vinyl shelf"
+    >
+        </div>
+
+        <div class="archive-sort">
+        <label for="sort-notes">sort by</label>
+
+        <select id="sort-notes">
+        <option value="newest">newest first</option>
+        <option value="oldest">oldest first</option>
+         </select>
+        </div>
+
+    </div>
+
+<p id="archive-count" class="archive-count"></p>
+
+<div id="notes-container" class="notes-container">
+  <p>Loading notes...</p>
+</div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+    <p>voicenotes | share the collection with a friend.</p>
+  </footer>
+
+<footer class="site-footer">
+
+
+<details class="privacy-notice">
+  <summary>Privacy & submissions</summary>
+
+  <p>
+    Messages submitted to voicenotes are stored in a database
+    and displayed publicly on the vinyl shelf. Display names
+    are optional, and you may submit anonymously.
+  </p>
+
+  <p>
+    Anonymous submissions do not guarantee complete anonymity.
+    Technical information may be processed by the website's
+    hosting and database services.
+  </p>
+
+  <p>
+    Please do not include sensitive personal information.
+    Submissions may be reviewed, edited, or removed by the
+    site administrator.
+  </p>
+
+  <p>
+    Spotify links are used to display song previews through
+    Spotify's embedded player. Spotify may collect information
+    when you interact with its player.
+  </p>
+
+  <p>
+    If you would like a submission removed, contact the
+    website administrator.
+  </p>
+</details>
+
+</footer>
+
+</body>
+</html>

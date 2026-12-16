@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | voicenotes</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+  <main class="admin-login">
+    <a href="/" class="admin-back">← Back to voicenotes</a>
+
+    <h1>Admin</h1>
+    <p>Sign in to manage the vinyl shelf.</p>
+
+    <form id="admin-login-form">
+
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        required
+        autocomplete="username"
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        required
+        autocomplete="current-password"
+      >
+
+      <button type="submit">Log in</button>
+
+      <p id="login-status" role="status"></p>
+
+    </form>
+  </main>
+
+  <script src="admin.js"></script>
+
+</body>
+</html>
