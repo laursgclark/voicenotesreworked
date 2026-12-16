@@ -2,7 +2,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.0/firebas
 import { getAuth } from 'https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js'
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA3QYB0Krsg3_5YSlyKQXkseQq-UUpmaJM",
+  apiKey: [hidden for security],
   authDomain: "voicenotes-44b41.firebaseapp.com",
   projectId: "voicenotes-44b41",
   storageBucket: "voicenotes-44b41.firebasestorage.app",
